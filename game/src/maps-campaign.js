@@ -1,0 +1,42 @@
+// maps-campaign.js — 8 named campaign maps: terrain grids, spawns, objectives, par turns
+// Grid legend: . meadow  F pinewood  H hill  R ruins  W river  E ember  T fort  # cliff  B banner
+export const MAPS = [
+ { name:'1 · Ember Ford', objective:'rout', par:6,
+   brief:'Cross the ford. Push raiders into the ember beds.',
+   grid:['............','..FF....FF..','..FF..WW....','.....WW..R..','..H..WW.EE..','.....WW.EE..','..R..WW.....','....FF...FF.','............'],
+   foes:[['raider',9,2],['raider',10,4],['bowman',10,1],['wolf',9,6],['raider',8,5]] },
+ { name:'2 · Pinewood Ambush', objective:'rout', par:7,
+   brief:'Wolves in the trees. Overwatch the clearings, flank the cover.',
+   grid:['.FF......FF.','.FFF..HH.FF.','..FF......F.','....RRRR....','..F.R..R.F..','....RRRR....','.FF......FF.','.FF..HH..FF.','............'],
+   foes:[['wolf',5,1],['wolf',7,7],['raider',6,3],['bowman',10,4],['raider',9,2],['hexer',10,6]] },
+ { name:'3 · Banner of the Ruins', objective:'seize', par:8,
+   brief:'Seize the banner tile and hold it one full turn.',
+   grid:['....R..R....','..FF....FF..','.....HH.....','.R...BB...R.','.....BB.....','..EE....EE..','.....WW.....','..FF.WW.FF..','....R..R....'],
+   foes:[['raider',4,2],['raider',7,2],['bowman',2,1],['bowman',9,1],['brute',6,1],['sapper',8,5]] },
+ { name:'4 · The Sunken Causeway', objective:'survive', par:6, surviveTurns:6,
+   brief:'Hold the causeway 6 turns. The river slows them; smoke saves you.',
+   grid:['WWWW....WWWW','WWWW.FF.WWWW','WWWW....WWWW','....RRRR....','..H.RTTR.H..','....RRRR....','WWWW....WWWW','WWWW.EE.WWWW','WWWW....WWWW'],
+   foes:[['raider',5,0],['raider',6,0],['wolf',5,8],['wolf',6,8],['bowman',4,1],['hexer',7,7],['sapper',6,1]] },
+ { name:'5 · Captain Vex', objective:'rout', par:8,
+   brief:'Vex holds the fort. Mark him, pierce his guard, burn the gate.',
+   grid:['..FF....FF..','....RTTR....','....T..T....','..H.RTTR.H..','.....EE.....','.FF..EE..FF.','.....WW.....','..R..WW..R..','............'],
+   foes:[['captain',6,2],['brute',5,3],['raider',7,3],['bowman',3,1],['bowman',8,1],['hexer',6,0],['wolf',9,6]] },
+ { name:'6 · Ashfall Ridge', objective:'seize', par:9,
+   brief:'High ground wins. Take the ridge banner under hexfire.',
+   grid:['..HH.BB.HH..','.HHH....HHH.','..HH.EE.HH..','....EEEE....','.FF......FF.','....R..R....','..FF.WW.FF..','.....WW.....','............'],
+   foes:[['hexer',3,1],['hexer',8,1],['brute',6,2],['bowman',1,3],['bowman',10,3],['raider',5,4],['wolf',7,5],['sapper',4,5]] },
+ { name:'7 · The Drowned Chapel', objective:'survive', par:7, surviveTurns:7,
+   brief:'Seven turns in the chapel. Mender keeps the door; Pyre smokes the nave.',
+   grid:['WW..RRRR..WW','WW..RTTR..WW','....R..R....','..FF....FF..','.....EE.....','.R...EE...R.','..FF....FF..','....R..R....','WW........WW'],
+   foes:[['raider',5,8],['raider',6,8],['wolf',1,4],['wolf',10,4],['hexer',5,7],['brute',6,6],['bowman',2,7],['sapper',9,7]] },
+ { name:'8 · Ironbloom Gate', objective:'rout', par:10,
+   brief:'The last gate. Everything you learned, all at once. Iron difficulty awaits.',
+   grid:['.FF.RTTR.FF.','....TBBT....','..H.R..R.H..','....EEEE....','.FF.E..E.FF.','....R..R....','..H..WW..H..','..FF.WW.FF..','............'],
+   foes:[['captain',6,1],['brute',4,2],['brute',7,2],['hexer',2,1],['hexer',9,1],['bowman',1,4],['bowman',10,4],['wolf',5,5],['sapper',6,5]] },
+];
+export const HERO_SPAWNS = [[1,7],[2,8],[0,6],[3,8],[1,8],[2,6]];
+export const OBJECTIVE_TEXT = {
+  rout:'ROUT — defeat the whole enemy force',
+  seize:'SEIZE — stand on the banner, hold 1 full turn',
+  survive:'SURVIVE — hold out until the turn counter ends',
+};

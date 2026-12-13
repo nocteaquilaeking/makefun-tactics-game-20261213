@@ -1,0 +1,52 @@
+// data-classes.js — hero classes, enemy types, terrain rules (one job: the numbers)
+export const TERRAIN = {
+  '.': { name: 'Meadow',    move: 1, cover: 0,  hit: 0,   desc: 'open ground' },
+  'F': { name: 'Pinewood',  move: 2, cover: 20, hit: 0,   desc: 'cover -20 to be hit' },
+  'H': { name: 'High hill', move: 2, cover: 0,  hit: 10,  desc: '+10 hit from above' },
+  'R': { name: 'Ruins',     move: 2, cover: 35, hit: 0,   desc: 'hard cover -35' },
+  'W': { name: 'River',     move: 3, cover: -10,hit: 0,   desc: 'slow, exposed +10 to be hit' },
+  'E': { name: 'Ember bed', move: 1, cover: 0,  hit: 0,   desc: '4 burn at turn end — push foes in!' },
+  'T': { name: 'Old fort',  move: 1, cover: 25, hit: 5,   desc: 'cover -25, heals 3/turn' },
+  '#': { name: 'Cliff',     move: 99,cover: 0,  hit: 0,   desc: 'impassable, blocks shots' },
+  'B': { name: 'Banner',    move: 1, cover: 10, hit: 0,   desc: 'seize and hold to win' },
+};
+export const HEROES = [
+  { cls:'Vanguard', name:'Bram',  hp:28, move:4, rMin:1, rMax:1, dmg:[7,11], armor:2, init:6,
+    color:'#e8b34b', dark:'#8a5a1d', weapon:'shield+sword', special:'Shield Push',
+    specialDesc:'Push an adjacent foe 1 tile (+3 dmg). Into embers or river = combo!',
+    blurb:'Armored wall. Pushes foes into hazards.' },
+  { cls:'Lancer',   name:'Sera',  hp:21, move:5, rMin:1, rMax:2, dmg:[6,10], armor:1, init:9,
+    color:'#7fd4c1', dark:'#2c6e5f', weapon:'long spear', special:'Pierce Line',
+    specialDesc:'Strike through: hits target and the foe directly behind it.',
+    blurb:'Reach 2 spear. Hits through ranks.' },
+  { cls:'Arbalist', name:'Wren',  hp:16, move:4, rMin:3, rMax:6, dmg:[7,11], armor:0, init:8,
+    color:'#a8c8ff', dark:'#3c5a96', weapon:'arbalest', special:'Aimed Bolt',
+    specialDesc:'+30 hit, +4 dmg, ignores half cover. Dead zone under range 3.',
+    blurb:'Long-range bolt. Needs a clear lane.' },
+  { cls:'Pyre',     name:'Odile', hp:15, move:4, rMin:2, rMax:4, dmg:[5,8],  armor:0, init:7,
+    color:'#ff8a5c', dark:'#963c1d', weapon:'ember flask', special:'Smoke Veil',
+    specialDesc:'Throw smoke on a tile: blocks enemy shots through it for 2 turns.',
+    blurb:'Splash fire + smoke that breaks sight lines.' },
+  { cls:'Mender',   name:'Tomas', hp:18, move:4, rMin:1, rMax:1, dmg:[3,6],  armor:1, init:5,
+    color:'#b8e986', dark:'#4c7a2c', weapon:'suture staff', special:'Field Suture',
+    specialDesc:'Heal an ally in range 3 for 9 and cleanse burn.',
+    blurb:'Keeps the line alive. Heal is a full action.' },
+  { cls:'Shade',    name:'Ilya',  hp:19, move:6, rMin:1, rMax:1, dmg:[8,13], armor:0, init:11,
+    color:'#c9a8ff', dark:'#5f3c96', weapon:'paired knives', special:'Mark Prey',
+    specialDesc:'Mark a foe in range 4: allies get +15 hit and +25% crit vs it.',
+    blurb:'Fastest blade. Marks prey for the squad.' },
+];
+export const ENEMIES = {
+  raider:  { cls:'Raider',  hp:16, move:4, rMin:1, rMax:1, dmg:[5,8],  armor:0, init:6, color:'#d95f4b', dark:'#7a2c1d' },
+  bowman:  { cls:'Bowman',  hp:13, move:4, rMin:2, rMax:5, dmg:[5,8],  armor:0, init:7, color:'#c94b6d', dark:'#6e2438' },
+  wolf:    { cls:'Ash Wolf',hp:12, move:7, rMin:1, rMax:1, dmg:[4,7],  armor:0, init:12,color:'#9aa3ad', dark:'#4c545e' },
+  brute:   { cls:'Brute',   hp:34, move:3, rMin:1, rMax:1, dmg:[8,12], armor:3, init:4, color:'#b03a2e', dark:'#5e1d16' },
+  hexer:   { cls:'Hexer',   hp:14, move:4, rMin:2, rMax:4, dmg:[6,9],  armor:0, init:8, color:'#8e44ad', dark:'#4a235a' },
+  sapper:  { cls:'Sapper',  hp:15, move:5, rMin:1, rMax:2, dmg:[6,9],  armor:1, init:9, color:'#d4822a', dark:'#7a4a16' },
+  captain: { cls:'Captain Vex', hp:30, move:4, rMin:1, rMax:2, dmg:[8,12], armor:2, init:10, color:'#f1c40f', dark:'#7a5c00' },
+};
+export const DIFFICULTIES = [
+  { name:'Story',  enemyDmg:0.75, enemyHp:0.85 },
+  { name:'Normal', enemyDmg:1.0,  enemyHp:1.0 },
+  { name:'Iron',   enemyDmg:1.25, enemyHp:1.2 },
+];
